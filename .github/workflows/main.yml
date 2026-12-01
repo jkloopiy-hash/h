@@ -31,11 +31,10 @@ jobs:
           pip install buildozer cython==0.29.36
 
       - name: Build APK with Buildozer
-        run: |
-          set -o pipefail
-          yes | buildozer -v android debug | tail -n 50
+        run: buildozer -v android debug
 
       - name: Upload APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: CatPet-APK
