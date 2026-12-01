@@ -12,6 +12,12 @@ jobs:
         with:
           python-version: '3.10'
 
+      - name: Cache Buildozer
+        uses: actions/cache@v4
+        with:
+          path: .buildozer
+          key: buildozer-${{ hashFiles('buildozer.spec') }}
+
       - name: Install dependencies
         run: |
           sudo apt-get update
@@ -19,7 +25,9 @@ jobs:
           pip install buildozer cython==0.29.36
 
       - name: Build APK with Buildozer
-        run: yes | buildozer -v android debug
+        run: |
+          set -o pipefail
+          yes | buildozer -v android debug | tail -n 50
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
